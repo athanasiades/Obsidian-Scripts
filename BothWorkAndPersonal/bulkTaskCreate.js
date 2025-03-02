@@ -40,7 +40,7 @@ module.exports = async (params) => {
         taskCom = " ";
     } else {
         preAmble = "- [x] ";
-        taskCom = " ✅" + moment().add(completedDate, 'day').format("YYYY-MM-DD");
+        taskCom = " ✅" + moment().add(completedDate, 'day').format("YYYY-MM-DD HH:mm");
     } 
 
 
