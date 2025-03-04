@@ -11,9 +11,10 @@ module.exports = async (params) => {
         row = tm.readline(fc, i, tblIdx);
         console.log("Row: "+i+" BEFORE: "+row);
         dur = moment(row[1],"HH:mm").diff(moment(row[6],"HH:mm"));
+
         if (dur<0){
             dur = moment(row[1], "HH:mm").add(row[6].split(":")[0],'hours');
-            dur = dur.add(row[6].split(":")[1], 'seconds');
+            dur = dur.add(row[6].split(":")[1], 'minutes');
             dur = dur.subtract(24,'hours');
         }
         row[7] = dur.format("HH:mm");
