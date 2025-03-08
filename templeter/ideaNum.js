@@ -3,17 +3,17 @@ const path = require('path');
 const os = require('os');
 
 
-function getLargestIdeaNumber(relativeParentFolderPath) {
+function getLargestIdeaNumber() {
     const pcName = os.hostname();
     let  whereIam = [];
-    let currentNum = 0;
-    let previousNum = 0;
-    let diff = 0;  
-    let res = 0;
+    let filesAndFolders;
+    let theGap;
+
+
     let arrId = [];
 
-    console.log("Computer Name:" + pcname);
-    if (pcName = "Chaos" ) {
+    console.log("Computer Name:" + pcName);
+    if (pcName == "Chaos" ) {
         whereIam = ["F:/Obsidian Life/Athanasiades/Mental Health/Projects/Completed",
                     "F:/Obsidian Life/Athanasiades/Mental Health/Projects/Pending",
                     "F:/Obsidian Life/Athanasiades/Mental Health/Projects/In Progress"];
@@ -26,18 +26,22 @@ function getLargestIdeaNumber(relativeParentFolderPath) {
 
     whereIam.forEach(pth =>{
         console.log("Page path is " + pth);
-        const filesAndFolders = fs.readdirSync(pth);
+        filesAndFolders = fs.readdirSync(pth);
         filesAndFolders.forEach(item => {
             arrId[arrId.length] = item.split("-")[1];
         });
     });
     arrId.sort(function (a, b) { return a - b });
-    const theGap = gapId(arrId);
-    if (theGap) {
+    console.log("Page ids: " + arrId);
+    theGap = gapId(arrId);
+    console.log("The gap: " + theGap);
+    if (theGap != -1) {
+        console.log("Result: " + arrId[theGap - 1]);
         return arrId[theGap-1];
     }
-
-    return arrId[arrId.length-1]+1;
+    const res = Number(arrId[arrId.length - 2])+1;
+    console.log("Result: " + res);
+    return res;
 }
 
 module.exports = getLargestIdeaNumber;
@@ -45,9 +49,8 @@ module.exports = getLargestIdeaNumber;
 function gapId(arrId) {
     let diffArrIf = [];
     diffArrIf[0] = 0;
-    let firstGap = 0;
-    for (var i = 1; i <= arrId.length - 1; i++)
-        diffArrIf[i]  =arrId[i] - arrId[i - 1];
+    let firstGap = -1;
+    for (var i = 1; i <= arrId.length - 1; i++)  diffArrIf[i]  =arrId[i] - arrId[i - 1];
     firstGap = diffArrIf.findIndex((value, index, array) => {
         return value > 1;
     });
