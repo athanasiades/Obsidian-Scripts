@@ -3,8 +3,8 @@ const path = require('path');
 const os = require('os');
 
 
-function getLargestIdeaNumber() {
-    const pcName = os.hostname();
+function getLargestIdeaNumber(ogpath) {
+
     let  whereIam = [];
     let filesAndFolders;
     let theGap;
@@ -12,17 +12,24 @@ function getLargestIdeaNumber() {
 
     let arrId = [];
 
-    console.log("Computer Name:" + pcName);
+    console.log("original path:" + ogpath);
+    /*
+    const pcName = os.hostname(); 
     if (pcName == "Chaos" ) {
-        whereIam = ["F:/Obsidian Life/Athanasiades/Mental Health/Projects/Completed",
-                    "F:/Obsidian Life/Athanasiades/Mental Health/Projects/Pending",
-                    "F:/Obsidian Life/Athanasiades/Mental Health/Projects/In Progress"];
+        whereIam = ["F:/Life/Athanasiades/Mental Health/Projects/Completed",
+                    "F:/Life/Athanasiades/Mental Health/Projects/Pending",
+                    "F:/Life/Athanasiades/Mental Health/Projects/In Progress"];
 
     } else {
          whereIam = ["C:/Users/athanasn/OneDrive/RECORDS/FAMILY/NICHOLAS/Mental health/Life/Obsidian Life/Athanasiades/Mental Health/Projects/Completed",
                      "C:/Users/athanasn/OneDrive/RECORDS/FAMILY/NICHOLAS/Mental health/Life/Obsidian Life/Athanasiades/Mental Health/Projects/Pending",
                      "C:/Users/athanasn/OneDrive/RECORDS/FAMILY/NICHOLAS/Mental health/Life/Obsidian Life/Athanasiades/Mental Health/Projects/In Progress"];
-    }
+    } 
+    */
+    const basepath = ogpath.slice(0,ogpath.lastIndexOf("/"));
+    whereIam = [basepath+"/Completed",
+        basepath+"/Pending",
+        basepath+"/In Progress"];
 
     whereIam.forEach(pth =>{
         console.log("Page path is " + pth);
