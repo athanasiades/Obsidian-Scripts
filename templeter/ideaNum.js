@@ -26,7 +26,9 @@ function getLargestIdeaNumber(ogpath) {
                      "C:/Users/athanasn/OneDrive/RECORDS/FAMILY/NICHOLAS/Mental health/Life/Obsidian Life/Athanasiades/Mental Health/Projects/In Progress"];
     } 
     */
-    const basepath = ogpath.slice(0,ogpath.lastIndexOf("/"));
+    const ogpathList = ogpath.split("/");
+    const prjPos = ogpathList.indexOf("Projects");
+    const basepath = ogpathList.slice(0, prjPos+1).join("/");
     whereIam = [basepath+"/Completed",
         basepath+"/Pending",
         basepath+"/In Progress"];
@@ -40,27 +42,27 @@ function getLargestIdeaNumber(ogpath) {
     });
     arrId.sort(function (a, b) { return a - b });
     console.log("Page ids: " + arrId);
-    theGap = gapId(arrId);
-    console.log("The gap: " + theGap);
-    if (theGap != -1) {
-        console.log("Result: " + arrId[theGap - 1]);
-        return arrId[theGap-1];
-    }
-    const res = Number(arrId[arrId.length - 2])+1;
-    console.log("Result: " + res);
-    return res;
+    
+    const nxtID = nextId(arrId);
+
+    return nxtID;
 }
 
 module.exports = getLargestIdeaNumber;
 
-function gapId(arrId) {
+function nextId(arrId) {
     let diffArrIf = [];
     diffArrIf[0] = 0;
     let firstGap = -1;
-    for (var i = 1; i <= arrId.length - 1; i++)  diffArrIf[i]  =arrId[i] - arrId[i - 1];
-    firstGap = diffArrIf.findIndex((value, index, array) => {
-        return value > 1;
-    });
-    return firstGap;
+    for (var i = 0; i <= arrId.length - 1; i++) {
+        if (arrId[i] > i+1) {
+            console.log(`The gap is ${arrId[i]} and ${i+1}`);
+            return i;
+        } else if (arrId[i] < i + 1) {
+            console.log(`This ${arrId[i]} is repeated.`);
+        }
+    }
+    console.log(`Result: ${arrId.length}`);
+    return arrId.length;
 }
 
