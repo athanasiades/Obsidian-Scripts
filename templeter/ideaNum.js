@@ -7,25 +7,14 @@ function getLargestIdeaNumber(ogpath) {
 
     let  whereIam = [];
     let filesAndFolders;
-    let theGap;
+
 
 
     let arrId = [];
 
     console.log("original path:" + ogpath);
-    /*
-    const pcName = os.hostname(); 
-    if (pcName == "Chaos" ) {
-        whereIam = ["F:/Life/Athanasiades/Mental Health/Projects/Completed",
-                    "F:/Life/Athanasiades/Mental Health/Projects/Pending",
-                    "F:/Life/Athanasiades/Mental Health/Projects/In Progress"];
 
-    } else {
-         whereIam = ["C:/Users/athanasn/OneDrive/RECORDS/FAMILY/NICHOLAS/Mental health/Life/Obsidian Life/Athanasiades/Mental Health/Projects/Completed",
-                     "C:/Users/athanasn/OneDrive/RECORDS/FAMILY/NICHOLAS/Mental health/Life/Obsidian Life/Athanasiades/Mental Health/Projects/Pending",
-                     "C:/Users/athanasn/OneDrive/RECORDS/FAMILY/NICHOLAS/Mental health/Life/Obsidian Life/Athanasiades/Mental Health/Projects/In Progress"];
-    } 
-    */
+
     const ogpathList = ogpath.split("/");
     const prjPos = ogpathList.indexOf("Projects");
     const basepath = ogpathList.slice(0, prjPos+1).join("/");
@@ -56,8 +45,8 @@ function nextId(arrId) {
     let firstGap = -1;
     for (var i = 0; i <= arrId.length - 1; i++) {
         if (arrId[i] > i+1) {
-            console.log(`The gap is ${arrId[i]} and ${i+1}`);
-            return i;
+            console.log(`The gap is ${i+1}`);
+            return i+1;
         } else if (arrId[i] < i + 1) {
             console.log(`This ${arrId[i]} is repeated.`);
         }
