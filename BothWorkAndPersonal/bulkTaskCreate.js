@@ -5,12 +5,14 @@ module.exports = async (params) => {
     // Get the current date for the "created" date
     const currentDate = new Date().toISOString().split("T")[0];
 
-    const selectedText = await params.quickAddApi.utility.getClipboard();
+    let selectedText = await params.quickAddApi.utility.getClipboard();
     if (!selectedText) {
         console.log("No text provided.");
         return;
     }
-
+    
+    selectedText = selectedText.replaceAll("- [ ] ", "");
+    
     const lines = selectedText.split("\n").filter((line) => line.trim() !== "");
     if (lines.length === 0) {
         console.log("No valid lines found in selection.");
@@ -18,11 +20,7 @@ module.exports = async (params) => {
     } else {
         console.log(lines.length+ " lines found.");
     }
-    lines.forEach((line, index) => {
-        if (line.startsWith("- [ ] ")) {
-            line = line.slice(6).trim(); // Remove the "- [ ] " prefix
-        }
-    });
+
     // Parse the first line to extract task metadata
     const recurance = await params.quickAddApi.inputPrompt("Enter the recurrance string. If these are not recurring tacks, leave this empty.");
     if (!recurance) {
