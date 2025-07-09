@@ -18,7 +18,11 @@ module.exports = async (params) => {
     } else {
         console.log(lines.length+ " lines found.");
     }
-
+    lines.forEach((line, index) => {
+        if (line.startsWith("- [ ] ")) {
+            line = line.slice(6).trim(); // Remove the "- [ ] " prefix
+        }
+    });
     // Parse the first line to extract task metadata
     const recurance = await params.quickAddApi.inputPrompt("Enter the recurrance string. If these are not recurring tacks, leave this empty.");
     if (!recurance) {

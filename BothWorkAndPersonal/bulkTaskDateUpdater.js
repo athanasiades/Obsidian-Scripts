@@ -13,11 +13,12 @@ module.exports = async (params) => {
     }
 
     // Ask the user for a new date
-    const dateOffset = await params.quickAddApi.inputPrompt("Enter the number of days to shift the date from " + moment().format("YYYY-MM-DD") + ":");
-    console.log("Date offset: " + dateOffset);
+    const newDueDate = await params.quickAddApi.inputPrompt("Enter the new Due date (YYYY-MM-DD):");
+    const newScheduledDate = await params.quickAddApi.inputPrompt("Enter the new Scheduled date (YYYY-MM-DD):");
+    console.log("Due Date: " + newDueDate + " Scheduled Date: " + newScheduledDate);
   
-    if (!dateOffset) {
-        await params.quickAddApi.infoDialog("Date offset is unspecified. Operation cancelled.");
+    if (!newDueDate && !newScheduledDate) {
+        await params.quickAddApi.infoDialog("Neither a Due nor a Scheduled date was entered. Operation cancelled.");
         return;
     }
 
@@ -25,25 +26,33 @@ module.exports = async (params) => {
     const dateScheduledRegex = /📅\s{0,2}\d{4}-\d{2}-\d{2}/g;
     const dateDueRegex = /⏳\s{0,2}\d{4}-\d{2}-\d{2}/g;
 
-    const newDate = moment().add(dateOffset,'days').format("YYYY-MM-DD");
+    
   
     lines.forEach((line, index) => {
         const test = line.match(/^- \[ \]/gm);
         console.log(test );
         if (typeof test !== 'undefined' && test !== null) { // change the task if it is not completed or cancelled, otherwise leave it as it is 
-            modifiedText = replaceDate("Due", newDate, dateDueRegex, "⏳" + newDate, line); //change the due date if a new one was supplied otherwise return the same
-            modifiedText2 = replaceDate("Scheduled", newDate, dateScheduledRegex, "📅" + newDate, modifiedText); //change the schedule date if a new one was supplied otherwise return the same
+            modifiedText = replaceDate("Due", newDueDate, dateDueRegex, "⏳" + newDueDate, line); //change the due date if a new one was supplied otherwise return the same
+            modifiedText2 = replaceDate("Scheduled", newScheduledDate, dateScheduledRegex, "📅" + newScheduledDate, modifiedText); //change the schedule date if a new one was supplied otherwise return the same
             newText[newText.length] = modifiedText2; // append to preserve the order
         } else {
             newText[newText.length] = line;
         }
     });
 
+
+
+ 
+
     // Replace the selected text with the modified text
     await params.quickAddApi.utility.setClipboard(newText.join("\n"));
 }
 
+
 function replaceDate(type,newDate,findRegExp,replaceRegExp,line){
+
+    
+
 
     if (newDate) {
         
