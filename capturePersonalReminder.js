@@ -1,4 +1,34 @@
-
+// =============================================================================
+// capturePersonalReminder.js
+// QuickAdd Macro Script
+// -----------------------------------------------------------------------------
+// PURPOSE:
+//   Captures a personal reminder log entry categorized by area of life
+//   (Mental Health, Physical Health, Family Contributions, Relationships,
+//   Wealth). Builds a structured front/back text pair for insertion into
+//   a daily note or log template via QuickAdd capture.
+//
+// BEHAVIOR:
+//   - Step 1: Prompts the user to select an area of life via suggester
+//   - Step 2: Based on the selection, presents a context-specific list of
+//     activities/actions; selecting "OTHER" allows free-text entry
+//   - Step 3: Prompts for a time period (defaults to last 30 min → now)
+//   - Step 4: Prompts for an optional further description
+//   - Assembles front_txt (time period) and back_txt (description + tags +
+//     common area tags + #Reminder) as " => "-delimited strings
+//   - Sets params.variables["front_txt"], ["back_txt"], and ["section_on_page"]
+//
+// USAGE:
+//   Trigger via a QuickAdd Macro. The output variables are consumed by a
+//   downstream QuickAdd Capture or Template step that formats the log line.
+//
+// INPUTS:  All via interactive prompts (area of life, activity, time, description)
+//
+// OUTPUTS:
+//   params.variables["front_txt"]        — time period string (e.g., "9:00 - 9:30 => ")
+//   params.variables["back_txt"]         — description + activity tags + common tags + #Reminder
+//   params.variables["section_on_page"]  — area of life label for section targeting
+// =============================================================================
 
 module.exports = async (params) =>  {
     let inputs = []; // inputs array has the section with area of life 
@@ -40,14 +70,14 @@ module.exports = async (params) =>  {
             inputs = ["OTHER", "Zsuzsi", "Dimitri", "Alex","Mother", "Father", "Stefano", "Niko_Lioni", "Thia", "Joe", "Lee", "Daniel", "Chris"];
             outputs = ["","#Zsuzsi #Family", "#Dimitri #Family", "#Alex #Family","#Mother #Family", "#Father #Family" , "#Stefano #BFF","#Niko_Lioni #BFF", "#Thia #Family", "#Joe #Family", "#Lee #Friends", "#Daniel #Friends", "#Chris  #Friends",  ];
             common = " #Mental_Health #Relationships ";
-            //logPage =   ["Athanasiades/Outputs/Releationships/Zsuzsi.md", "Athanasiades/Outputs/Releationships/Dimitri.md", "Athanasiades/Outputs/Releationships/Alex.md","Athanasiades/Outputs/Releationships/Mother.md", "Athanasiades/Outputs/Releationships/Father.md", "Athanasiades/Outputs/Releationships/Stefano.md", "Athanasiades/Outputs/Releationships/Niko_Lioni.md", "Athanasiades/Outputs/Releationships/Thia.md", "Athanasiades/Outputs/Releationships/Joe.md", "Athanasiades/Outputs/Releationships/Lee.md", "Athanasiades/Outputs/Releationships/Daniel.md", "Athanasiades/Outputs/Releationships/Chris.md"];
+            //logPage =   ["Athanasiades/Outputs/Releationships/Zsuzsi.md", ...];
             params.variables["section_on_page"] = "Relationships";
             break;
         case "Wealth":
             inputs = ["OTHER", "Deposit Rent", "Review Retirement", "Check CD Maturity", "Review Credit Cards", "Make Transfers"];
             outputs = ["","#Rent #Income #425_s_preston #Log", "#Retirement #Family","#Family #Investment #CFG", "#Amex #CapitalOne #Chase #Log #Expenses #Morgage", "#Sofi #Wells_Fargo #Log #Payments" ];        
             common = " #Wealth #Famnily ";
-            //logPage = ["Athanasiades/Outputs/Wealth/'Tracker - Monthly Financial Review.md'", "Athanasiades/Outputs/Wealth/'Tracker - Yearly Financial Review.md'", "Tracker - Yearly Financial Review", "Tracker - Monthly Financial Review", "Tracker - Monthly Financial Review"];
+            //logPage = ["Athanasiades/Outputs/Wealth/'Tracker - Monthly Financial Review.md'", ...];
             params.variables["section_on_page"] = "Wealth";
             break;    
     }
@@ -100,4 +130,3 @@ async function what(params,inp, otp, ttl) {
     
     return sth;  
 }
-

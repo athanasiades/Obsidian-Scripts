@@ -1,0 +1,30 @@
+{
+  "VaultPath": "",
+  "TaskInboxName": "P0000000 - 1002 - Task Inbox.md",
+  "InboxProperty": "taskCaptureInput",
+  "MyAddresses": [
+    "nathanasiades@azuria.com"
+  ],
+  "MyNames": [
+    "Nicholas Athanasiades",
+    "Nick Athanasiades",
+    "Athanasiades, Nicholas",
+    "Athanasiades, Nick"
+  ],
+  "ClaudeCommand": "claude",
+  "ClaudeTimeoutSec": 300,
+  "MaxConversationItems": 10,
+  "FastTaskSkillPath": "",
+  "EmailSubfolder": "",
+  "UnfiledFolder": "_Unfiled Emails",
+  "MarkMatchedTasksComplete": true,
+  "TimeZoneId": "America/New_York",
+  "HighPriorityAgeDays": 7,
+  "HighPriorityLevel": 2,
+  "CheckClaudeLogin": true,
+  "LoginTimeoutSec": 300,
+  "ShowPopups": true,
+  "ClaudeExtraArgs": [
+    "--strict-mcp-config"
+  ]
+}

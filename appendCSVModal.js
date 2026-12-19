@@ -1,3 +1,37 @@
+// =============================================================================
+// appendCSVModal.js
+// Obsidian Inline Script (no module.exports — runs directly in inline context)
+// -----------------------------------------------------------------------------
+// PURPOSE:
+//   Opens a modal dialog to collect job application details and appends a new
+//   row to a specific CSV file tracking rejected job positions. Uses the
+//   CSV All-in-One plugin's AppendRowToCSV API.
+//
+// BEHAVIOR:
+//   - Defines an ExampleModal class (extends Obsidian's Modal) with five
+//     text input fields: Job Title, Company, Requisition Number, Reason, Link
+//   - On Submit: closes the modal, assembles a row object with today's date
+//     and all field values, then calls CSVPlugin.AppendRowToCSV() to write
+//     it to the hardcoded CSV file path
+//   - Instantiates and opens the modal immediately on script execution
+//
+// USAGE:
+//   Run as an inline script (e.g., via a Templater or Meta Bind button call).
+//   Requires the "CSV All-in-One" plugin to be installed and enabled.
+//   Update the filePath constant to match your vault's CSV file location.
+//
+// INPUTS:  All via modal form fields (title, company, req#, reason, link)
+//
+// OUTPUTS:
+//   Appends one row to:
+//   "Athanasiades/Wealth/Job Search/04.02 - Plan Time - Not Applied/
+//    TRC - 2025-04-23 - Rejected Positions.csv"
+//
+// NOTE: Uses `this.App` (capital A) in the modal instantiation call, which
+//       may fail depending on execution context. If errors occur, try `app`
+//       (lowercase) instead. Flagged for review.
+// =============================================================================
+
 const { App, Modal, Setting } = require('obsidian');
 const CSVPlugin = App.plugins.plugins['csv-allinone'];
 
@@ -78,7 +112,3 @@ new ExampleModal(this.App, (result) => {
         console.log("✅ Row Appended to CSV!");
     })();
 }).open();
-
-
-
-

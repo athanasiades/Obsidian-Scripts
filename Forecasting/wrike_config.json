@@ -1,0 +1,11 @@
+{
+  "token": "eyJ0dCI6InAiLCJhbGciOiJIUzI1NiIsInR2IjoiMiJ9.eyJkIjoie1wiYVwiOjY3MzAwMDksXCJpXCI6OTkyODA0MixcImNcIjo0NzQ4NjM1LFwidVwiOjI0MDQ2NzAzLFwiclwiOlwiVVNcIixcInNcIjpbXCJXXCIsXCJGXCIsXCJJXCIsXCJVXCIsXCJLXCIsXCJDXCIsXCJEXCIsXCJNXCIsXCJBXCIsXCJMXCIsXCJQXCJdLFwielwiOltdLFwidFwiOjB9IiwiaWF0IjoxNzkyMDY2Mjg4fQ.Hkk1Ac2MpSCyoxoKhkb9DjJ1Hex90_XH1wVgs8TXYIk",
+  "host": "www.wrike.com",
+  "root_folder_permalink": "https://www.wrike.com/open.htm?id=1747528911",
+  "hours_per_day": 8,
+  "effort_split_across_assignees": true,
+  "holidays": [],
+  "cost_code_field": "Cost Code",
+  "cost_code_regex": "^[A-Z]\\d{2}\\b",
+  "exclude_cancelled": true
+}

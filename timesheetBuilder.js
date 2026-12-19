@@ -1,3 +1,37 @@
+// =============================================================================
+// timesheetBuilder.js
+// QuickAdd Macro Script
+// -----------------------------------------------------------------------------
+// PURPOSE:
+//   Scans a vault directory for notes containing Simple Time Tracker JSON blocks,
+//   aggregates time entries by page and date, and writes a formatted weekly
+//   Markdown timesheet table to a TIMESHEETS.md file in that directory.
+//
+// BEHAVIOR:
+//   - Prompts the user for a target directory path
+//   - Iterates all vault files under that directory (skipping TIMESHEETS.md itself)
+//   - Parses "simple-time-tracker" code blocks from each file
+//   - Aggregates duration (in decimal hours) per page per date, including subEntries
+//   - Groups results by ISO week (Monday-anchored)
+//   - Generates a Markdown table per week with days as columns and pages as rows
+//   - Writes the full output to {targetDirectory}/TIMESHEETS.md
+//
+// USAGE:
+//   Trigger via a QuickAdd Macro. When prompted, enter the folder path
+//   (e.g., "Athanasiades/INFRAMARK/Timesheets").
+//   Requires the Simple Time Tracker plugin with JSON entry format.
+//
+// INPUTS:
+//   - User prompt: target directory path
+//   - Vault files in that directory containing ```simple-time-tracker blocks
+//
+// OUTPUTS:
+//   - Creates/overwrites {targetDirectory}/TIMESHEETS.md with weekly tables
+//
+// NOTE: Contains a known bug on line parsing the time-tracker block
+//       (.split["```"] should be .split("```")). Flagged for fix.
+// =============================================================================
+
 module.exports = async (params) =>  {
 
     const { quickAddApi: { inputPrompt }, app, } = params;
@@ -157,7 +191,3 @@ module.exports = async (params) =>  {
         let diff = day === 0 ? -6 : 1 - day; // Adjust when the week starts on Sunday
         return new Date(date.setDate(date.getDate() + diff));
     }
-
-
-
-

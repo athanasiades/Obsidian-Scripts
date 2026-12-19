@@ -1,0 +1,42 @@
+{
+  "myEmail": "nathanasiades@azuria.com",
+
+  "vault": {
+    "expectedBasePath": "C:\\Users\\nathanasiades\\Vaults\\Life",
+    "scriptDir": "Athanasiades/3.1 Supporting/Scripts/INFRAMARK_New_Project_Setup",
+    "projectsRoot": "Athanasiades/INFRAMARK/3 - WORKSPACE/Tasks",
+    "subfolders": ["Completed", "Meetings", "Reference"],
+    "templatesDir": "Athanasiades/3.1 Supporting/Templates",
+    "statusTemplate": "INFRAMARK - Status Template",
+    "activityLogTemplate": "INFRAMARK - Activity Log",
+    "processTasksName": "processTasks.js",
+    "processTasksFallbackPath": "Athanasiades/3.1 Supporting/Scripts/processTasks.js"
+  },
+
+  "oneDriveProjectsRoot": "C:\\Users\\nathanasiades\\OneDrive - Azuria\\Documents\\Projects",
+
+  "outlook": {
+    "storeMatch": "azuria.com",
+    "alsoCreateSendRule": false
+  },
+
+  "wrike": {
+    "settingsNote": "Wrike Resource Hours",
+    "blueprintTitle": "[BLP] Project - I&C 2026 Q1"
+  },
+
+  "browser": {
+    "nodePath": "node",
+    "automationProfileDir": "%LOCALAPPDATA%\\InframarkNewProjectEdge",
+    "netsuiteUrl": "https://3927086.app.netsuite.com/app/center/card.nl?sc=-81&whence=",
+    "sharepointSite": "https://aegion.sharepoint.com/sites/IMK/AI_Projects",
+    "sharepointProjectsFolder": "/sites/IMK/AI_Projects/Shared Documents/Projects",
+    "sharepointTemplateFolder": "2 - Folder Template",
+    "loginWaitMinutes": 5
+  },
+
+  "edge": {
+    "bookmarksFile": "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\Default\\Bookmarks",
+    "forceCloseEdge": "ask"
+  }
+}

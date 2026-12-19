@@ -1,3 +1,27 @@
+// =============================================================================
+// selectExcercise.js
+// QuickAdd Macro Script
+// -----------------------------------------------------------------------------
+// PURPOSE:
+//   Prompts the user to log a workout session by selecting an exercise type
+//   (weights or cardio) and then choosing the specific exercise from a list.
+//   Delegates the actual logging to separate QuickAdd choices.
+//
+// BEHAVIOR:
+//   - Prompts: "Is this weights?" (Yes/No)
+//   - If YES: presents a suggester with a predefined list of free weight /
+//             dumbbell exercises, then calls the 'log strength' QuickAdd choice
+//   - If NO:  presents a suggester with aerobic options (Walk, Dance, Swim),
+//             then calls the 'log cardio' QuickAdd choice
+//
+// USAGE:
+//   Trigger via a QuickAdd Macro. Requires two downstream QuickAdd choices
+//   named exactly 'log strength' and 'log cardio', each accepting an
+//   { exercise } variable.
+//
+// INPUTS:  None (all via interactive prompts)
+// OUTPUTS: Passes { exercise } variable to the appropriate downstream choice
+// =============================================================================
 
 module.exports = async (params) => {
     let input = "";
@@ -28,7 +52,7 @@ module.exports = async (params) => {
         "Dumbbell Hammer Curls",
         "Dumbbell / EZ Bar Skull Crushers",
         "Russian Twists",
-        "Dumbbell Farmer’s Walk",
+        "Dumbbell Farmer's Walk",
         "Shrugs",
         "Calf Raises"
     ];

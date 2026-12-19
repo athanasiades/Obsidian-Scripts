@@ -1,0 +1,5 @@
+token=20261209082231738
+state=done
+pid=27664
+updated=2026-12-09 08:29:18
+message=43 email(s): 21 with tasks (51 line(s) added, 0 ticked), 0 without tasks, 22 failed. See transactions.log.

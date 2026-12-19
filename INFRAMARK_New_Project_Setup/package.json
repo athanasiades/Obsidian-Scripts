@@ -1,0 +1,9 @@
+{
+  "name": "inframark-new-project-setup",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Helper scripts for the QuickAdd 'New Project Setup' macro",
+  "dependencies": {
+    "playwright-core": "^1.48.0"
+  }
+}

@@ -1,3 +1,33 @@
+// =============================================================================
+// taskSystem.js
+// QuickAdd Macro Script
+// -----------------------------------------------------------------------------
+// PURPOSE:
+//   Captures all metadata needed to create a structured task or work log entry
+//   in the currently active note. Collects producer, consumer, planned date,
+//   time period, and recurrence settings through interactive prompts, then
+//   exposes them as QuickAdd template variables.
+//
+// BEHAVIOR:
+//   - Generates a unique timestamp (Unix ms) used as a block ID anchor
+//   - Prompts for a date offset (days from today) to set the planned date
+//   - Prompts for "producer" (person responsible) and "consumer" (recipient),
+//     color-coding Nick vs. others in HTML font tags
+//   - Prompts whether the task is recurring; if so, captures the recurrence rule
+//   - Prompts for a time period (defaults to last 30 min → now)
+//   - Sets all values into params.variables for downstream template use
+//
+// USAGE:
+//   Trigger via a QuickAdd Macro. Template must reference:
+//     {{VALUE:timestamp}}, {{VALUE:producer}}, {{VALUE:consumer}},
+//     {{VALUE:oglink}}, {{VALUE:planned_date}}, {{VALUE:planned_date_short}},
+//     {{VALUE:hdr}}, {{VALUE:recurrance}}, {{VALUE:p_time}}
+//
+// INPUTS:  All via interactive prompts (no prior variable dependencies)
+// OUTPUTS: params.variables — timestamp, producer, consumer, oglink,
+//          planned_date, planned_date_short, hdr, recurrance, p_time
+// =============================================================================
+
 module.exports = async (params) => { 
 console.log("Starting...");
 console.log(params);
